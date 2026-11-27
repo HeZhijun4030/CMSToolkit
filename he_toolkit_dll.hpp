@@ -1,31 +1,31 @@
 /**
- * @file   cms_toolkit_dll.hpp
- * @brief  CMS Cross-platform C++ utility toolkit dll head
+ * @file   he_toolkit_dll.hpp
+ * @brief  He Cross-platform C++ utility toolkit dll head
  * @author HeZhijun4030
  * @date   2026-07-23
  */
-#ifndef CMS_UTILS_DLL_HPP
-#define CMS_UTILS_DLL_HPP
+#ifndef He_UTILS_DLL_HPP
+#define He_UTILS_DLL_HPP
 
-#define CMS_Ver "1.2.0"
+#define He_Ver "1.2.0"
 
 #ifdef _WIN32
-#ifdef CMS_EXPORTS
-#define CMS_API __declspec(dllexport)
+#ifdef He_EXPORTS
+#define He_API __declspec(dllexport)
 #else
-#define CMS_API __declspec(dllimport)
+#define He_API __declspec(dllimport)
 #endif
 #else
-#define CMS_API
+#define He_API
 #endif
 
 #include <iostream>
 #include <string>
 #include <chrono>
 
-namespace cms
+namespace he
 {
-    CMS_API void Init();
+    He_API void Init();
 
     namespace structs::geometry
     {
@@ -42,7 +42,7 @@ namespace cms
  * @warning The << and >> operators are overloaded for accumulation, not bit shifting
  * @see Position
  */
-struct CMS_API Vector
+struct He_API Vector
 {
     int x; /**< X coordinate component */
     int y; /**< Y coordinate component */
@@ -313,7 +313,7 @@ struct CMS_API Vector
      * Position pos(10, 20);  // Equivalent to Vector(10,20)
      * @endcode
      */
-    typedef cms::structs::geometry::Vector Position;
+    typedef he::structs::geometry::Vector Position;
 
 
 
@@ -329,11 +329,11 @@ struct CMS_API Vector
         /**
          * @brief Clear terminal screen in Linux or Windows
          */
-        CMS_API void ClearScreen();
+        He_API void ClearScreen();
         /**
          * @brief Cross-platform Pause
          */
-        CMS_API void Pause();
+        He_API void Pause();
     }
 
     namespace io
@@ -341,7 +341,7 @@ struct CMS_API Vector
         /**
          * @brief Clear input when error was happened
          */
-        CMS_API void ClearInput();
+        He_API void ClearInput();
 
 
 
@@ -372,20 +372,20 @@ struct CMS_API Vector
             }
         }//SafeInput
     }
-} // namespace cms
+} // namespace he
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-    CMS_API const char* CMS_GetVersion(void);
-    CMS_API void CMS_Init(void);
-    CMS_API void CMS_ClearScreen(void);
-    CMS_API void CMS_Pause(void);
-    CMS_API void CMS_ClearInput(void);
+    He_API const char* He_GetVersion(void);
+    He_API void He_Init(void);
+    He_API void He_ClearScreen(void);
+    He_API void He_Pause(void);
+    He_API void He_ClearInput(void);
 
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // CMS_UTILS_DLL_HPP
+#endif // He_UTILS_DLL_HPP

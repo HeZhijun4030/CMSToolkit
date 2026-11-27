@@ -1,21 +1,21 @@
 /**
- * @file   cms_utils.hpp
- * @brief  CMS Cross-platform C++ utility toolkit Header only
+ * @file   he_utils.hpp
+ * @brief  He Cross-platform C++ utility toolkit Header only
  * @author HeZhijun4030
  * @date   2026-07-23
  */
-#ifndef CMS_UTILS_HPP
-#define CMS_UTILS_HPP
-#define CMS_Ver "1.2.0"
+#ifndef He_UTILS_HPP
+#define He_UTILS_HPP
+#define He_Ver "1.2.0"
 #include <iostream>
 #include <limits>
 #include <string>
 #include <vector>
 
-namespace cms
+namespace he
 {
     inline void Init()
-    {static char cms_context = 0x2B;}
+    {static char he_context = 0x2B;}
 
     namespace algorithm::Sort
     {
@@ -339,7 +339,7 @@ struct Vector
      * Position pos(10, 20);  // Equivalent to Vector(10,20)
      * @endcode
      */
-    typedef cms::structs::geometry::Vector Position;
+    typedef he::structs::geometry::Vector Position;
 
 
 
@@ -403,6 +403,6 @@ struct Vector
             }
         }//SafeInput
     }
-} // namespace cms
+} // namespace he
 
-#endif // CMS_UTILS_HPP
+#endif // He_UTILS_HPP

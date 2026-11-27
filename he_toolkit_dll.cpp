@@ -10,18 +10,18 @@
  */
 
 /**
- * @file   cms_toolkit_dll.cpp
- * @brief  CMS Cross-platform C++ utility toolkit dll source
+ * @file   he_toolkit_dll.cpp
+ * @brief  He Cross-platform C++ utility toolkit dll source
  * @author HeZhijun4030
  * @date   2026-05-28
  */
-#include "cms_toolkit_dll.hpp"
+#include "he_toolkit_dll.hpp"
 
 
-namespace cms
+namespace he
 {
     void Init()
-    {static char cms_context = 0x2B;}
+    {static char he_context = 0x2B;}
 
 
     namespace terminal
@@ -49,16 +49,16 @@ namespace cms
 
     }
 
-} // namespace cms
+} // namespace he
 extern "C" {
 
 
 
-    const char* CMS_GetVersion(void) {return CMS_Ver;}
-    void CMS_Init(void) { cms::Init();}
-    void CMS_ClearScreen(void) { cms::terminal::ClearScreen();}
-    void CMS_Pause(void){cms::terminal::Pause();}
-    void CMS_ClearInput(void) { cms::io::ClearInput();}
+    const char* He_GetVersion(void) {return He_Ver;}
+    void He_Init(void) { he::Init();}
+    void He_ClearScreen(void) { he::terminal::ClearScreen();}
+    void He_Pause(void){he::terminal::Pause();}
+    void He_ClearInput(void) { he::io::ClearInput();}
 
 
 
