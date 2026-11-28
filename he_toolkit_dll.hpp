@@ -7,7 +7,7 @@
 #ifndef He_UTILS_DLL_HPP
 #define He_UTILS_DLL_HPP
 
-#define He_Ver "1.2.0"
+#define He_Ver "1.3.0"
 
 #ifdef _WIN32
 #ifdef He_EXPORTS
@@ -23,9 +23,15 @@
 #include <string>
 #include <chrono>
 
-namespace he
+namespace hzj
 {
-    He_API void Init();
+    namespace constant
+    {
+        He_API void Init();
+
+        He_API extern const char spdlog_pattern[];
+    }
+
 
     namespace structs::geometry
     {
@@ -313,7 +319,7 @@ struct He_API Vector
      * Position pos(10, 20);  // Equivalent to Vector(10,20)
      * @endcode
      */
-    typedef he::structs::geometry::Vector Position;
+    typedef hzj::structs::geometry::Vector Position;
 
 
 
@@ -326,6 +332,20 @@ struct He_API Vector
 
     namespace terminal
     {
+        namespace io
+        {
+            /**
+             * @brief Clear input when error was happened
+             */
+            He_API void ClearInput();
+
+
+
+            /**
+             * @brief Safely reads user input string with EOF detection
+             */
+            He_API std::string SafeInput(const std::string_view Prompt);
+        }
         /**
          * @brief Clear terminal screen in Linux or Windows
          */
@@ -336,42 +356,7 @@ struct He_API Vector
         He_API void Pause();
     }
 
-    namespace io
-    {
-        /**
-         * @brief Clear input when error was happened
-         */
-        He_API void ClearInput();
 
-
-
-        /**
-         * @brief Safely reads user input with EOF detection
-         * @tparam T      Target data type
-         * @param Prompt  Prompt message to display
-         * @return T      Valid input value
-         * @throws std::runtime_error If input stream reaches EOF
-         *
-         * @note  Performs type validation and extra character detection
-         * @warning Does NOT support std::string type
-         * @see ClearInput()
-         */
-        template <typename T>
-        T SafeInput(const std::string& Prompt)
-        {
-            T Result;
-            while (true)
-            {
-                std::cout << Prompt;if (std::cin.eof())throw std::runtime_error("Input stream closed unexpectedly");
-                if (std::cin >> Result)
-                {
-                    int next = std::cin.peek();if (next != '\n' && next != EOF){std::cout << "Extra characters detected, please try again" << std::endl;ClearInput();continue;}return Result;
-                }
-                std::cout << "Input type error, please try again" << std::endl;ClearInput();
-
-            }
-        }//SafeInput
-    }
 } // namespace he
 #ifdef __cplusplus
 extern "C" {
@@ -381,6 +366,7 @@ extern "C" {
     He_API void He_Init(void);
     He_API void He_ClearScreen(void);
     He_API void He_Pause(void);
+    He_API const char* He_SafeInput(const char promt[]);
     He_API void He_ClearInput(void);
 
 

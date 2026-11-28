@@ -18,14 +18,50 @@
 #include "he_toolkit_dll.hpp"
 
 
-namespace he
+namespace hzj
 {
-    void Init()
-    {static char he_context = 0x2B;}
+    namespace constant
+    {
+        void Init()
+        {constexpr static char he_context = 0x2B;}
+        const char spdlog_pattern[]="[%H:%M:%S][%^%l%$][%n]: %v";
+
+
+    }
 
 
     namespace terminal
     {
+
+        namespace io
+        {
+
+            void ClearInput()
+            {
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            } //ClearInput
+
+            std::string SafeInput(const std::string_view Prompt)
+            {
+                std::string Result;
+                while (true) {
+                    std::cout << Prompt;
+                    if (!std::getline(std::cin, Result)) {
+                        if (std::cin.eof())
+                            throw std::runtime_error("Input stream closed unexpectedly");
+                        ClearInput();
+                        std::cout << "Input error, please try again\n";
+                        continue;
+                    }
+                    return Result;
+                }
+
+            }
+
+        }
+
+
         void ClearScreen()
         {
 #if defined(_WIN32) || defined(_WIN64)
@@ -38,16 +74,7 @@ namespace he
         {if (std::cin.rdbuf()->in_avail() > 0) {std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');} else {std::cin.get();}}
     }
 
-    namespace io
-    {
 
-        void ClearInput()
-        {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        } //ClearInput
-
-    }
 
 } // namespace he
 extern "C" {
@@ -55,10 +82,19 @@ extern "C" {
 
 
     const char* He_GetVersion(void) {return He_Ver;}
-    void He_Init(void) { he::Init();}
-    void He_ClearScreen(void) { he::terminal::ClearScreen();}
-    void He_Pause(void){he::terminal::Pause();}
-    void He_ClearInput(void) { he::io::ClearInput();}
+    void He_Init(void) { hzj::constant::Init();}
+    void He_ClearScreen(void) { hzj::terminal::ClearScreen();}
+    void He_Pause(void){hzj::terminal::Pause();}
+    const char* He_SafeInput(const char promt[]) {
+        thread_local std::string sBuf;
+        try {
+            sBuf = hzj::terminal::io::SafeInput(promt);
+        } catch (...) {
+            sBuf.clear();
+        }
+        return sBuf.c_str();
+    }
+    void He_ClearInput(void) { hzj::terminal::io::ClearInput();}
 
 
 

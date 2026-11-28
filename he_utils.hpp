@@ -6,17 +6,22 @@
  */
 #ifndef He_UTILS_HPP
 #define He_UTILS_HPP
-#define He_Ver "1.2.0"
+#define He_Ver "1.3.0"
 #include <iostream>
 #include <limits>
 #include <string>
 #include <vector>
 
-namespace he
-{
-    inline void Init()
-    {static char he_context = 0x2B;}
+#include "he_toolkit_dll.hpp"
 
+namespace hzj
+{
+    namespace constant
+    {
+        inline void Init()
+        {constexpr static char he_context = 0x2B;}
+        inline constexpr char spdlog_pattern[]="[%H:%M:%S][%^%l%$][%n]: %v";
+    }
     namespace algorithm::Sort
     {
         template<typename T>
@@ -375,33 +380,25 @@ struct Vector
         {std::cin.clear();std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');} //ClearInput
 
 
-
         /**
-        * @brief Safely reads user input with EOF detection
-        * @tparam T      Target data type
-        * @param Prompt  Prompt message to display
-        * @return T      Valid input value
-        * @throws std::runtime_error If input stream reaches EOF
-        *
-        * @note  Performs type validation and extra character detection
-        * @warning Does NOT support std::string type
-        * @see ClearInput()
-        */
-        template <typename T>
-        T SafeInput(const std::string& Prompt)
+         * @brief Safely reads user input string with EOF detection
+         */
+        inline std::string SafeInput(const std::string_view Prompt)
         {
-            T Result;
-            while (true)
-            {
-                std::cout << Prompt;if (std::cin.eof())throw std::runtime_error("Input stream closed unexpectedly");
-                if (std::cin >> Result)
-                {
-                    int next = std::cin.peek();if (next != '\n' && next != EOF){std::cout << "Extra characters detected, please try again" << std::endl;ClearInput();continue;}return Result;
+            std::string Result;
+            while (true) {
+                std::cout << Prompt;
+                if (!std::getline(std::cin, Result)) {
+                    if (std::cin.eof())
+                        throw std::runtime_error("Input stream closed unexpectedly");
+                    ClearInput();
+                    std::cout << "Input error, please try again\n";
+                    continue;
                 }
-                std::cout << "Input type error, please try again" << std::endl;ClearInput();
-
+                return Result;
             }
         }//SafeInput
+
     }
 } // namespace he
 
